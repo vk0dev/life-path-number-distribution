@@ -122,7 +122,38 @@ def main():
     for lp in ORDER:
         assert sens["component_wise"]["counts"][str(lp)] == counts[lp]
         assert sens["all_digits_at_once"]["counts"][str(lp)] == alt_counts[lp]
-    print("reduction-order sensitivity block matches: OK")
+    s33 = j["reduction_order_sensitivity"]
+    assert abs(s33["rarest_33_component_wise_pct"] - pct(counts[33], total)) < 1e-9
+    assert abs(s33["rarest_33_all_digits_pct"] - pct(alt_counts[33], total)) < 1e-9
+    assert abs(s33["rarest_33_ratio"] - round(alt_counts[33] / counts[33], 2)) < 1e-9
+    disagree = sum(1 for r in rows if r[5] != r[6])
+    assert disagree == 10374, "orders disagree on %d dates, expected 10374" % disagree
+    print("reduction-order sensitivity block and the %.1f%% disagreement rate match: OK"
+          % (100.0 * disagree / total))
+
+    # 5. the derived figures that the write-ups quote but no table stores.
+    #    Without these the "every published number is asserted" claim would be false.
+    for y in surge_years:
+        n = sum(1 for d in lp33 if d.year == y)
+        assert n == 27, "surge year %d holds %d dates, expected 27" % (y, n)
+    assert 27 * len(surge_years) == len(famsurge)
+    nov11 = sorted(d.year for d in famnov if d.day == 11)
+    nov29 = sorted(d.year for d in famnov if d.day == 29)
+    assert len(nov11) == 12 and len(nov29) == 12 and len(nov11) + len(nov29) == len(famnov)
+    assert nov11 == [1901, 1910, 2009, 2018, 2027, 2036, 2045, 2054, 2063, 2072, 2081, 2090]
+    c20 = [d for d in lp33 if d.year < 2000]
+    c21 = [d for d in lp33 if d.year >= 2000]
+    n20 = sum(1 for r in rows if r[0] < "2000")
+    p20, p21 = 100.0 * len(c20) / n20, 100.0 * len(c21) / (total - n20)
+    assert abs(p20 - 0.775) < 0.001 and abs(p21 - 0.301) < 0.001, (p20, p21)
+    assert round(counts[9] / counts[33], 2) == 20.65
+    assert counts[2] < counts[11], "Life Path 2 must be rarer than the master 11"
+    print("derived figures (27 per surge year, Nov 12+12, century shares, ratios): OK")
+
+    # 6. the mod-9 identity the write-ups lean on, checked on every date.
+    for r, d in zip(rows, (dt.date(START, 1, 1) + dt.timedelta(days=i) for i in range(total))):
+        assert r[5] % 9 == r[4] % 9, "mod-9 identity fails on %s" % r[0]
+    print("mod-9 identity holds on all %d dates: OK" % total)
 
     print()
     print("rarest under component-wise order : %d dates (%.2f%%)"

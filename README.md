@@ -13,11 +13,11 @@ Every one of the 73,049 calendar dates from 1900-01-01 to 2099-12-31, each reduc
 | `life-path-by-reduction-order.csv` | 0.4 KB | The same census under both reduction orders, side by side. |
 | `life-path-distribution.json` | 3.7 KB | Aggregate plus methodology, master-number siphon, rarest-number decomposition. |
 | `datapackage.json` | 4.4 KB | Frictionless Data descriptor (field types and descriptions). |
-| `reproduce.py` | 5.5 KB | Zero-dependency verifier: recomputes everything and asserts it matches. |
+| `reproduce.py` | 7.4 KB | Zero-dependency verifier: recomputes everything and asserts it matches. |
 
 ## Methodology
 
-Life Path = reduce(day) + reduce(month) + reduce(digit-sum of year), then reduce the total. Master numbers 11, 22, 33 are preserved at every reduction step (Pythagorean school). No sampling, no rounding of counts: every date in the range is enumerated once and tallied once. The generator runs the same production code the calculator at numeroai.me uses (`app/services/numerology/calculator.py :: life_path_number`), so the dataset and the product can never drift apart.
+Life Path = reduce(day) + reduce(month) + reduce(digit-sum of year), then reduce the total. Master numbers 11, 22, 33 are preserved at every reduction step (Pythagorean school). No sampling, no rounding of counts: every date in the range is enumerated once and tallied once. The generator runs the same production code the calculator at numeroai.me uses (`app/services/numerology/calculator.py :: life_path_number`), so a regenerated dataset always matches what the product computes. The files here are a snapshot of that run, not a live query: the guarantee holds as of the last regeneration, and `reproduce.py` is what lets you confirm the snapshot you hold is internally consistent.
 
 The generator is open and deterministic — rerun it and the counts match to the unit.
 The row-level table exists precisely so the aggregate does not have to be trusted:

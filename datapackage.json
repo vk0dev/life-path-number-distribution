@@ -61,7 +61,7 @@
           {
             "name": "life_path_all_digits",
             "type": "integer",
-            "description": "Same school, other reduction order: all eight digits of the date summed at once, then reduced. Differs from life_path on ~7% of dates."
+            "description": "Same school, other reduction order: all eight digits of the date summed at once, then reduced. Differs from life_path on 10,374 of the 73,049 dates (14.2%)."
           }
         ]
       }

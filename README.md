@@ -45,10 +45,12 @@ disagree about how rare a number is:
 | reduce day, month, year separately, then add | 393 (0.54%) | 2,463 (3.37%) | 4,464 (6.11%) |
 | sum all eight digits of the date, then reduce | 2,186 (2.99%) | 3,782 (5.18%) | 4,812 (6.59%) |
 
-That is a 5.6x swing on the headline number. The main tables here use the first
-order (it is what the product computes); `life-path-by-reduction-order.csv` carries
-both. **If you cite a rarity figure from this dataset, cite the reduction order with
-it** — otherwise the number is not well defined.
+That is a 5.6x swing on the headline number, and the two orders disagree on 10,374
+of the 73,049 dates (14.2%) — the six numbers with no master in their residue class
+are unaffected. The main tables here use the first order (it is what the product
+computes); `life-path-by-reduction-order.csv` carries both, and `life-path-dates.csv`
+has a column for each. **If you cite a rarity figure from this dataset, cite the
+reduction order with it** — otherwise the figure means little.
 
 ## Scope and limits (please read before citing)
 

@@ -57,6 +57,48 @@
             "name": "life_path",
             "type": "integer",
             "description": "parts_sum reduced again; 11/22/33 preserved."
+          },
+          {
+            "name": "life_path_all_digits",
+            "type": "integer",
+            "description": "Same school, other reduction order: all eight digits of the date summed at once, then reduced. Differs from life_path on ~7% of dates."
+          }
+        ]
+      }
+    },
+    {
+      "name": "life-path-by-reduction-order",
+      "path": "life-path-by-reduction-order.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "The two reduction orders side by side — how much the 'rarity' of a number depends on when you reduce.",
+      "schema": {
+        "fields": [
+          {
+            "name": "life_path",
+            "type": "integer",
+            "description": "Life Path number."
+          },
+          {
+            "name": "dates_component_wise",
+            "type": "integer",
+            "description": "Dates under reduce-day/month/year-then-add."
+          },
+          {
+            "name": "share_pct_component_wise",
+            "type": "number",
+            "description": "Share, percent."
+          },
+          {
+            "name": "dates_all_digits",
+            "type": "integer",
+            "description": "Dates under sum-all-eight-digits-then-reduce."
+          },
+          {
+            "name": "share_pct_all_digits",
+            "type": "number",
+            "description": "Share, percent."
           }
         ]
       }

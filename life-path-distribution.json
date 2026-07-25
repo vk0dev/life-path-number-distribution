@@ -114,5 +114,47 @@
         1993
       ]
     }
+  },
+  "reduction_order_sensitivity": {
+    "note": "The Life Path depends on WHEN you reduce, not only on the school. Both orders below preserve the master numbers 11/22/33; they differ only in whether day, month and year are reduced separately before being added, or all eight digits of the date are summed at once. Any claim about how rare a number is must name the order.",
+    "orders": {
+      "component_wise": {
+        "description": "reduce(day) + reduce(month) + reduce(digit-sum of year), then reduce. This is what the product computes and what `distribution` above holds.",
+        "counts": {
+          "1": 8114,
+          "2": 3650,
+          "3": 8116,
+          "4": 5656,
+          "5": 8118,
+          "6": 7725,
+          "7": 8117,
+          "8": 8117,
+          "9": 8116,
+          "11": 4464,
+          "22": 2463,
+          "33": 393
+        }
+      },
+      "all_digits_at_once": {
+        "description": "Sum all eight digits of YYYYMMDD, then reduce.",
+        "counts": {
+          "1": 8114,
+          "2": 3302,
+          "3": 8116,
+          "4": 4337,
+          "5": 8118,
+          "6": 5932,
+          "7": 8117,
+          "8": 8117,
+          "9": 8116,
+          "11": 4812,
+          "22": 3782,
+          "33": 2186
+        }
+      }
+    },
+    "rarest_33_component_wise_pct": 0.538,
+    "rarest_33_all_digits_pct": 2.9925,
+    "rarest_33_ratio": 5.56
   }
 }
